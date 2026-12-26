@@ -1,0 +1,90 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(251, 253, 244, 0.862);
+}
+#reset{
+    width: 400px;
+}
+.details{
+    font-weight:100;
+    color: gray;
+    padding: 0.5rem 0;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background-color:white;
+    margin: 1rem;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 2px 1px 5px black;
+}
+.login-section,.signup-section,.forget-section,.reset-section{
+    font-size: larger;
+    font-weight: 600;
+}
+.field{
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 5px 0;
+}
+input{
+    border: 1px solid #ccc;
+    border-radius:3px;
+    padding: 8px;
+}
+input:focus{
+    outline: none;
+    border: 1px solid blue;
+    box-shadow:0 0 3px blue;
+}
+#forget-page{
+    display: block;
+    font-size: medium;
+    font-weight:600;
+    padding: 0.5rem 0;
+}
+.button{
+    margin: 10px 0;
+    padding: 5px;
+    width: 20vw;
+    background-color: black;
+    color: white;
+    border-radius: 7px;
+    font-weight: 600;
+}
+.button:hover{
+    background-color: rgb(79, 79, 79);
+}
+.button:active{
+    transform: scale(0.99);
+}
+#reset-button{
+    width: 30vw;
+}
+.button-option{
+    display: block;
+}
+#cancel-btn{
+    width:15vw;
+}
+#verify-btn{
+    width:15vw;
+}
+.redirect-head{
+    color:rgba(0, 0, 0, 0.716);
+}
+.redirect-page{
+    text-decoration: none;
+    color: black;
+}

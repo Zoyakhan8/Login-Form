@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forget-Password</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div>
+            <h1>Reset Password</h1>
+            <h4 id="reset" class="details"> Enter the email associated with your account and we'll send an email with instruction to
+                reset your
+                password</h4>
+        </div>
+        <div class="forget-section">
+            <form id="forget-form">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="button-options">
+                    <button class="button" id="cancel-btn" type="button">Cancel</button>
+                    <button class="button" id="verify-btn" type="submit">Verify Email</button>
+                </div>
+            </form>
+        </div>
+        <div class="reset-section" style="display: none;" >
+            <form id="reset-form">
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button class="button" id="reset-button" type="submit">Reset Password</button>
+            </form>
+        </div>
+    </div>
+</body>
+<script>
+    document.getElementById("cancel-btn").addEventListener("click", () => {
+        window.location.href = "/";
+    });
+    let verifiedEmail = "";
+    document.getElementById('forget-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const email = formData.get('email')
+        console.log(email)
+        try {
+            const res = await fetch("/forget.html", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email })
+            })
+            if (res.ok) {
+                alert("Email verified successfully!!")
+                verifiedEmail = email;
+                document.querySelector(".reset-section").style.display = "block";
+                event.target.reset()
+
+            } else {
+                const errorMessage = await res.text()
+                alert(errorMessage);
+                console.log(errorMessage);
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    })
+    document.getElementById('reset-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const password = formData.get('password')
+        console.log(password)
+        try {
+            const res = await fetch("/forget.html", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: verifiedEmail, password })
+            })
+            if (res.ok) {
+                alert("Password changed successfully!!")
+                document.querySelector(".reset-section").style.display = "none";
+                console.log(password, verifiedEmail);
+                event.target.reset()
+            } else {
+                const errorMessage = await res.text()
+                alert(errorMessage);
+                console.log(errorMessage);
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    })
+</script>
+
+</html>

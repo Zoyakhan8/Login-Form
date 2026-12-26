@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Login-Form</title>
+</head>
+
+<body>
+    <div class="container">
+        <div>
+            <h1>Welcome back !</h1>
+            <h4 class="details">Please enter your details.</h4>
+        </div>
+        <div class="login-section">
+            <form id="login-form">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <a href="../public/forget.html" target="_blank" class="redirect-page" id="forget-page">Forget Password
+                </a>
+                <button class="button" type="submit">Login</button>
+            </form>
+        </div>
+        <h4 class="redirect-head">Don't have an account? <a class="redirect-page" href="../public/register.html"
+                target="_blank">Sign up for free</a></h4>
+    </div>
+</body>
+<script>
+    document.getElementById('login-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const email = formData.get('email')
+        const username = formData.get('username')
+        const password = formData.get('password')
+        console.log(email, username, password)
+        try {
+            const res = await fetch("/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, username, password })
+            })
+            if (res.ok) {
+                alert("Logged In successfully!!")
+                event.target.reset()
+            } else {
+                const errorMessage = await res.text()
+                console.log(errorMessage);
+                alert(errorMessage);
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    })
+</script>
+
+</html>
